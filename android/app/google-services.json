@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "750300438118",
+    "project_id": "dbtsamridhhisociety",
+    "storage_bucket": "dbtsamridhhisociety.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:750300438118:android:8638c559139ea3ddaf17a7",
+        "android_client_info": {
+          "package_name": "vedbyte.india.dbt_samridhhi_society"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIpaAY_flYMBwh5yes1SfSqMiCIsSamWc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

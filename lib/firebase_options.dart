@@ -85,4 +85,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'dbtsamridhhisociety.firebasestorage.app',
     measurementId: 'G-XRV3GH3LP0',
   );
+
 }

@@ -31,7 +31,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
 
       _controller.animateToPage(
         _currentPage,
-        duration: const Duration(milliseconds: 700),
+        duration: const Duration(milliseconds: 1500),
         curve: Curves.easeInOut,
       );
     });
@@ -94,12 +94,12 @@ class _BannerCarouselState extends State<BannerCarousel> {
                       final banner = banners[index];
 
                       return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(18),
                           child: Image.network(
                             banner['image_data'],
-                            fit: BoxFit.cover,
+                            fit: BoxFit.fitWidth,
                             errorBuilder: (_, __, ___) => const Center(
                               child: Icon(Icons.broken_image, size: 40),
                             ),

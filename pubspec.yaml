@@ -51,6 +51,8 @@ dependencies:
   fl_chart: ^0.68.0
   share_plus: ^7.2.1
   flutter_launcher_icons: ^0.13.1
+  pdf: ^3.10.7
+  printing: ^5.12.0
   
 
 dev_dependencies:
@@ -86,11 +88,10 @@ flutter_launcher_icons:
 
 
   assets:
-    - lottie/
-    - lottie/product.png
-    - lottie/productimage.png
-    - lottie/dbtsociety.jpeg
-
+    - assets/lottie/product.png
+    - assets/lottie/productimage.png
+    - assets/lottie/dbtsociety.jpeg
+    - assets/lottie/coins.png
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

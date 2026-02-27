@@ -13,7 +13,7 @@ class CreateUserScreen extends StatefulWidget {
 
 class _CreateUserScreenState extends State<CreateUserScreen> {
   final _formKey = GlobalKey<FormState>();
-  final dio = Dio(BaseOptions(baseUrl: "http://your-api-url"));
+  // final dio = Dio(BaseOptions(baseUrl: "http://your-api-url"));
 
   final controllers = {
     "full_name": TextEditingController(),
@@ -28,7 +28,10 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
     "lat": TextEditingController(),
     "long": TextEditingController(),
     "supervisor_name": TextEditingController(),
-    "supervisor_mobile": UserSession.user['mobile_number'],
+
+    "supervisor_mobile": TextEditingController(
+      text: UserSession.user['mobile_number']?.toString() ?? '',
+    ),
     "father_name": TextEditingController(),
   };
 
@@ -78,9 +81,10 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
         );
       } else {}
     } catch (e) {
+      print(e.toString());
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Server error"),
+        SnackBar(
+          content: Text("Server error ${e.toString()}"),
           backgroundColor: Colors.red,
         ),
       );
@@ -159,7 +163,7 @@ class _CreateUserScreenState extends State<CreateUserScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'On creating new member 200 coins are deducted from your account and you will get 100 coin cashback for onboarding new member to aur dbt society team.\nनया सदस्य बनाने पर आपके खाते से 200 सिक्के काट लिए जाएंगे और आपको ऑवर डीबीटी सोसाइटी टीम में नए सदस्य को शामिल करने के लिए 100 सिक्कों का कैशबैक मिलेगा।',
+                      'On creating new member 200 coins are deducted from your account and you will get 50 coin cashback for onboarding new member to aur dbt society team, and 25 coin you will get when month end bill generate.\nनया सदस्य बनाने पर आपके खाते से 200 सिक्के काट लिए जाएंगे और आपको ऑवर डीबीटी सोसाइटी टीम में नए सदस्य को शामिल करने के लिए 50 सिक्कों का कैशबैक मिलेगा।',
                     ),
                   ),
                 ],

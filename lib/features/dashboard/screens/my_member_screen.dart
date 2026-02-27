@@ -166,12 +166,18 @@ class _MyMembersScreenState extends State<MyMembersScreen> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  _walletItem("Main", member.mainBalance),
                                   _walletItem(
-                                    "Purchase",
-                                    member.purchaseCashback,
+                                    "Main Balance",
+                                    member.mainBalance,
                                   ),
-                                  _walletItem("Other", member.otherCashback),
+                                  _walletItem(
+                                    "Purchase Cashback",
+                                    member.purchaseCashback / 2,
+                                  ),
+                                  _walletItem(
+                                    "Other Cashback",
+                                    member.otherCashback / 2,
+                                  ),
                                 ],
                               ),
 

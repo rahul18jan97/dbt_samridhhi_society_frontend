@@ -1,9 +1,14 @@
+import 'package:dbt_samridhhi_society/core/services/push_notification_service.dart';
 import 'package:dbt_samridhhi_society/core/utils/user_session.dart';
 import 'package:dio/dio.dart';
 
 class ApiService {
   static const String baseUrl =
-      "https://dbt-samridhhi-society-backend.onrender.com/api";
+      "https://super-jacinta-vedbyte-7c008ff0.koyeb.app/api";
+  // static const String baseUrl =
+  //     "https://dbt-samridhhi-society-backend.onrender.com/api";
+  // static const String baseUrl = "http://192.168.1.15:3000/api";
+
   // static const String baseUrl = "http://localhost:3000/api";
   static final Dio dio = Dio(
     BaseOptions(
@@ -16,11 +21,12 @@ class ApiService {
   static Future<Map<String, dynamic>> login(
     String mobile,
     String password,
+    String mpin,
     Map<String, String> device,
   ) async {
     final response = await dio.post(
       "/auth/login",
-      data: {"mobile": mobile, "password": password, ...device},
+      data: {"mobile": mobile, "password": password, "mpin": mpin, ...device},
     );
 
     return response.data;
@@ -224,6 +230,13 @@ class ApiService {
     );
   }
 
+  static Future cancelPurchase({required String productId}) async {
+    return await dio.post(
+      "/auth/cancel-purchase",
+      data: {"purchase_id": productId},
+    );
+  }
+
   static Future getPurchaseHistory(String mobile) async {
     return await dio.post(
       "/auth/purchase-history",
@@ -275,5 +288,148 @@ class ApiService {
     );
 
     return response.data;
+  }
+
+  static Future<Map<String, dynamic>> getHistory({
+    required String mobileNumber,
+  }) async {
+    final response = await dio.post(
+      "/auth/get-history",
+      data: {"mobile_number": mobileNumber},
+    );
+
+    return response.data;
+  }
+
+  static Future<Map<String, dynamic>> savePushToken(
+    String mobileNumber,
+    String pushToken,
+  ) async {
+    final response = await dio.post(
+      "/auth/save-push-token",
+      data: {
+        "mobile_number": mobileNumber,
+        "push_token": pushToken,
+        "device_type": PushNotificationService.getDeviceType(),
+        "device_id": pushToken.hashCode.toString(),
+      },
+    );
+
+    return response.data;
+  }
+
+  static Future<List> getNotifications() async {
+    final res = await dio.post(
+      "/auth/notification/list",
+      data: {"mobile_number": UserSession.user["mobile_number"]},
+    );
+
+    return res.data['data'];
+  }
+
+  static Future createLead(Map<String, dynamic> data) async {
+    final res = await dio.post("/auth/create-lead", data: data);
+    return res.data;
+  }
+
+  static Future<Map<String, dynamic>> getLeadsByStatus({
+    required String leadStatus,
+    required String createdBy,
+    String search = "",
+  }) async {
+    final res = await dio.post(
+      "/auth/view-leads",
+      data: {
+        "lead_status": leadStatus,
+        "created_by": createdBy,
+        "search": search,
+      },
+    );
+
+    return res.data;
+  }
+
+  static Future updateLead(Map<String, dynamic> data) async {
+    final res = await dio.post("/auth/update-lead", data: data);
+    return res.data;
+  }
+
+  // static Future<Map<String, dynamic>> detectOperator({
+  //   required String mobile,
+  // }) async {
+  //   final res = await dio.post(
+  //     "/auth/detect-operator",
+  //     data: {"mobile": mobile},
+  //   );
+
+  //   return res.data;
+  // }
+
+  // /// 🔹 Detect Operator
+  // static Future detectOperator(Map<String, dynamic> data) async {
+  //   final res = await dio.post("/auth/detect-operator", data: data);
+  //   return res.data;
+  // }
+
+  // /// 🔹 Get Plans
+  // static Future getPlans(Map<String, dynamic> data) async {
+  //   final res = await dio.post("/auth/recharge/get-plans", data: data);
+  //   return res.data;
+  // }
+
+  // /// 🔹 Do Recharge
+  // static Future doRecharge(Map<String, dynamic> data) async {
+  //   final res = await dio.post("/auth/recharge/do-recharge", data: data);
+  //   return res.data;
+  // }
+
+  // /// 🔹 Check Status
+  // static Future checkStatus(String rechargeId) async {
+  //   final res = await dio.get("/auth/recharge/status/$rechargeId");
+  //   return res.data;
+  // }
+
+  static Future createShopRequest(Map<String, dynamic> data) async {
+    final res = await dio.post("/auth/create-shop-request", data: data);
+    return res.data;
+  }
+
+  static Future<Map<String, dynamic>> getShopsByStatus({
+    required String leadStatus,
+    required String createdBy,
+    String search = "",
+  }) async {
+    final res = await dio.post(
+      "/auth/view-shops",
+      data: {
+        "lead_status": leadStatus,
+        "created_by": createdBy,
+        "search": search,
+      },
+    );
+
+    return res.data;
+  }
+
+  static Future getPurchaseRequestApprove(String mobile) async {
+    return await dio.post(
+      "/auth/purchase-request-approve",
+      data: {"mobile_number": mobile},
+    );
+  }
+
+  static Future updatePurchaseRequestStatus(
+    String mobile,
+    int purchaseId,
+    String status,
+  ) async {
+    return await dio.post(
+      "/auth/purchase-request-update-status",
+      data: {
+        "mobile_number": mobile,
+        "purchase_id": purchaseId,
+        "status": status,
+      },
+    );
   }
 }

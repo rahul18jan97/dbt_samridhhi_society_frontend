@@ -1,214 +1,3 @@
-// import 'package:dbt_samridhhi_society/core/api/api_service.dart';
-// import 'package:dbt_samridhhi_society/core/utils/user_session.dart';
-// import 'package:flutter/material.dart';
-
-// class TransferCoinScreen extends StatefulWidget {
-//   const TransferCoinScreen({super.key});
-
-//   @override
-//   State<TransferCoinScreen> createState() => _TransferCoinScreenState();
-// }
-
-// class _TransferCoinScreenState extends State<TransferCoinScreen> {
-//   final _formKey = GlobalKey<FormState>();
-//   // final receiverController = TextEditingController();
-//   final amountController = TextEditingController();
-//   List<dynamic> members = [];
-//   bool loadingMembers = false;
-//   final TextEditingController searchCtrl = TextEditingController();
-
-//   bool isLoading = false;
-//   String? selectedMobile;
-//   dynamic selectedMember;
-
-//   Future<void> transfer() async {
-//     if (!_formKey.currentState!.validate()) return;
-
-//     setState(() => isLoading = true);
-
-//     try {
-//       final res = await ApiService.transferCoin(
-//         receiverMobile: searchCtrl.text.trim(),
-//         amount: amountController.text.trim(),
-//       );
-
-//       final data = res.data;
-
-//       showDialog(
-//         context: context,
-//         builder: (_) => AlertDialog(
-//           title: Text(data['status'] ? "Success" : "Error"),
-//           content: Text(data['message']),
-//           actions: [
-//             TextButton(
-//               onPressed: () {
-//                 Navigator.pop(context);
-//                 if (data['status'] == true) Navigator.pop(context);
-//               },
-//               child: const Text("OK"),
-//             ),
-//           ],
-//         ),
-//       );
-//     } catch (e) {
-//       showDialog(
-//         context: context,
-//         builder: (_) =>
-//             const AlertDialog(content: Text("Something went wrong")),
-//       );
-//     }
-
-//     setState(() => isLoading = false);
-//   }
-
-//   // 🔍 SEARCH MEMBERS (TEAM / ALL)
-//   Future<void> searchMembers(String text) async {
-//     if (text.length < 2) {
-//       setState(() => members = []);
-//       return;
-//     }
-
-//     setState(() => loadingMembers = true);
-
-//     final res = await ApiService.searchMembers(
-//       scope: "ALL",
-//       searchType: "MOBILE",
-//       searchText: text,
-//     );
-
-//     setState(() {
-//       members = res.data['data'] ?? [];
-//       loadingMembers = false;
-//     });
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-//     return Scaffold(
-//       appBar: AppBar(title: const Text("Transfer Coin")),
-//       body: Container(
-//         padding: const EdgeInsets.all(20),
-//         child: Form(
-//           key: _formKey,
-//           child: Column(
-//             children: [
-//               const SizedBox(height: 30),
-
-//               // Receiver Mobile
-//               TextFormField(
-//                 controller: searchCtrl,
-//                 keyboardType: TextInputType.phone,
-//                 onChanged: searchMembers,
-//                 maxLength: 10,
-//                 decoration: InputDecoration(
-//                   labelText: "Receiver Mobile Number",
-//                   prefixIcon: const Icon(Icons.phone),
-//                   border: OutlineInputBorder(
-//                     borderRadius: BorderRadius.circular(12),
-//                   ),
-//                 ),
-//                 validator: (value) {
-//                   if (value == null || value.isEmpty) {
-//                     return "Enter receiver mobile number";
-//                   }
-//                   if (value.length != 10) {
-//                     return "Enter valid 10 digit number";
-//                   }
-//                   if (value == UserSession.user['mobile_number']) {
-//                     return "You cannot transfer to yourself";
-//                   }
-//                   return null;
-//                 },
-//               ),
-//               const SizedBox(height: 20),
-
-//               if (loadingMembers)
-//                 SizedBox(
-//                   height: 15,
-//                   child: const Center(child: CircularProgressIndicator()),
-//                 ),
-
-//               // if (!loadingMembers && members.isNotEmpty)
-//               Container(
-//                 height: 100,
-//                 decoration: BoxDecoration(
-//                   border: Border.all(color: Colors.grey.shade300),
-//                   borderRadius: BorderRadius.circular(12),
-//                 ),
-//                 child: ListView.builder(
-//                   itemCount: members.length,
-//                   itemBuilder: (ctx, i) {
-//                     final m = members[i];
-//                     return ListTile(
-//                       title: Text(m['full_name']),
-//                       subtitle: Text(m['mobile_number']),
-//                       trailing: selectedMember == m
-//                           ? const Icon(Icons.check_circle, color: Colors.green)
-//                           : null,
-//                       onTap: () {
-//                         setState(() {
-//                           selectedMember = m;
-//                           selectedMobile = m['mobile_number'];
-//                           searchCtrl.text = m['mobile_number'];
-//                           members.clear();
-//                         });
-//                       },
-//                     );
-//                   },
-//                 ),
-//               ),
-//               const SizedBox(height: 20),
-
-//               // Amount
-//               TextFormField(
-//                 controller: amountController,
-//                 keyboardType: TextInputType.number,
-//                 decoration: InputDecoration(
-//                   labelText: "Amount",
-//                   prefixIcon: const Icon(Icons.currency_rupee),
-//                   border: OutlineInputBorder(
-//                     borderRadius: BorderRadius.circular(12),
-//                   ),
-//                 ),
-//                 validator: (value) {
-//                   if (value == null || value.isEmpty) {
-//                     return "Enter amount";
-//                   }
-//                   final amount = double.tryParse(value);
-//                   if (amount == null || amount <= 0) {
-//                     return "Enter valid amount";
-//                   }
-//                   return null;
-//                 },
-//               ),
-
-//               const SizedBox(height: 40),
-
-//               SizedBox(
-//                 width: double.infinity,
-//                 height: 50,
-//                 child: ElevatedButton(
-//                   onPressed: isLoading ? null : transfer,
-//                   style: ElevatedButton.styleFrom(
-//                     shape: RoundedRectangleBorder(
-//                       borderRadius: BorderRadius.circular(12),
-//                     ),
-//                   ),
-//                   child: isLoading
-//                       ? const CircularProgressIndicator(color: Colors.white)
-//                       : const Text("Transfer", style: TextStyle(fontSize: 16)),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 import 'package:dbt_samridhhi_society/core/api/api_service.dart';
 import 'package:dbt_samridhhi_society/core/utils/user_session.dart';
 import 'package:flutter/material.dart';
@@ -231,7 +20,12 @@ class _TransferCoinScreenState extends State<TransferCoinScreen> {
 
   String? selectedMobile;
   dynamic selectedMember;
+  final List<TextEditingController> mpinControllers = List.generate(
+    4,
+    (_) => TextEditingController(),
+  );
 
+  final List<FocusNode> mpinFocus = List.generate(4, (_) => FocusNode());
   Future<void> transfer() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -295,6 +89,119 @@ class _TransferCoinScreenState extends State<TransferCoinScreen> {
       members = res.data['data'] ?? [];
       loadingMembers = false;
     });
+  }
+
+  void _showMpinDialog() {
+    for (var c in mpinControllers) {
+      c.clear();
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: StatefulBuilder(
+            builder: (context, setStateDialog) {
+              return Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      "Enter M-PIN",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: List.generate(4, (index) {
+                        return SizedBox(
+                          width: 55,
+                          child: TextField(
+                            controller: mpinControllers[index],
+                            focusNode: mpinFocus[index],
+                            keyboardType: TextInputType.number,
+                            textAlign: TextAlign.center,
+                            maxLength: 1,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              counterText: "",
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            onChanged: (value) {
+                              if (value.isNotEmpty) {
+                                if (index < 3) {
+                                  mpinFocus[index + 1].requestFocus();
+                                }
+                              } else {
+                                if (index > 0) {
+                                  mpinFocus[index - 1].requestFocus();
+                                }
+                              }
+                            },
+                          ),
+                        );
+                      }),
+                    ),
+
+                    const SizedBox(height: 25),
+
+                    ElevatedButton(
+                      onPressed: () {
+                        String enteredMpin = mpinControllers
+                            .map((e) => e.text)
+                            .join();
+
+                        String? savedMpin = UserSession.user["mpin"]
+                            ?.toString();
+
+                        if (enteredMpin.length != 4) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("M-PIN must be 4 digits"),
+                            ),
+                          );
+                          return;
+                        }
+
+                        if (enteredMpin != savedMpin) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Enter correct M-PIN ")),
+                          );
+                          return;
+                        }
+
+                        Navigator.pop(context);
+
+                        // ✅ If MPIN correct → transfer coins
+                        transfer();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Text("Confirm"),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -439,7 +346,7 @@ class _TransferCoinScreenState extends State<TransferCoinScreen> {
                 width: double.infinity,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: isLoading ? null : transfer,
+                  onPressed: isLoading ? null : _showMpinDialog,
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(

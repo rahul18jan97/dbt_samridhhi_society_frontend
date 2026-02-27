@@ -33,9 +33,17 @@ class _SettingPageState extends State<SettingPage> {
           ElevatedButton(
             child: const Text("Logout"),
             onPressed: () async {
-              await SessionManager.logout();
+              // 1️⃣ Clear in-memory session
+              UserSession.user = {};
+
+              // 2️⃣ Clear SharedPreferences completely
               final prefs = await SharedPreferences.getInstance();
               await prefs.clear();
+
+              // 3️⃣ If you store token separately, clear it too (optional safety)
+              await SessionManager.logout();
+
+              // 4️⃣ Navigate to Login screen (NOT Dashboard)
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => const DashboardScreen()),

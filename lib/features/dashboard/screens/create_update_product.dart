@@ -272,7 +272,7 @@ class _CreateProductScreenState extends State<CreateProductScreen> {
   void fillForm(Map<String, dynamic> p) {
     nameController.text = p['product_name'] ?? '';
     typeController.text = p['product_type'] ?? '';
-    quantityController.text = p['product_quantity'] ?? '';
+    quantityController.text = p['product_quantity'] ?? '1';
     priceController.text = p['product_price'] ?? '';
     mrpController.text = p['product_mrp'] ?? '';
     gstPercentController.text = p['product_gst_percent'] ?? '';
@@ -300,7 +300,7 @@ class _CreateProductScreenState extends State<CreateProductScreen> {
     setState(() => isLoading = true);
 
     final response = await ApiService.createProduct({
-      "product_name": "${nameController.text} ($selectedUnit)",
+      "product_name": nameController.text,
       "product_type": typeController.text,
       "product_quantity": quantityController.text,
       "product_price": priceController.text,
@@ -308,7 +308,7 @@ class _CreateProductScreenState extends State<CreateProductScreen> {
       "product_gst_percent": gstPercentController.text,
       "product_discount": discountController.text,
       "mobile_number": UserSession.user['mobile_number'],
-      "text_1": text1Controller.text,
+      "text_1": selectedUnit,
       "text_2": text2Controller.text,
       "text_3": text3Controller.text,
       "text_4": text4Controller.text,

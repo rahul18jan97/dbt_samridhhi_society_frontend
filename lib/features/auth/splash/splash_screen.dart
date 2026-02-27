@@ -69,7 +69,12 @@ class _SplashScreenState extends State<SplashScreen> {
                   const SizedBox(height: 20),
 
                   /// 🔹 LOGO IMAGE
-                  Image.asset("lottie/dbtsociety.jpeg", height: 200),
+                  Image.network(
+                    "https://ik.imagekit.io/dwpsklqy2/dbtsociety.jpeg",
+                    fit: BoxFit.contain, // 👈 Important
+                    alignment: Alignment.center, // 👈 Center image
+                    height: 200,
+                  ),
 
                   const SizedBox(height: 20),
 
